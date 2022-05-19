@@ -211,279 +211,302 @@ To configure screen-set parameters:
         name="gigya_customer_form_login" template="MyTheme::gigya_login.phtml"> 
         </block>
 
+## Using Gigya Screens for Guest Checkout
 
+If [guest checkout is disabled in the Magento admin](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fdocs.magento.com%2Fm2%2Fee%2Fuser_guide%2Fsales%2Fcheckout-guest.html), when a user clicks Proceed to Checkout, Gigya's login/registration screen will pop up.
 
+## Field Mapping
 
+##Default Mapping
 
+The GConnector references a default JSON file that maps the data of the following fields from Gigya to Magento:
 
+- UID
+- Email
+- First name
+- Last name
+- Gender
+- Date of birth
 
+# Create a Custom Mapping
 
+You can create your own JSON files that includes field mapping definitions that suit your needs. Referencing this file will override all default field mappings, except for Gigya's UID, the mapping of which is built in to the module. Therefore, we recommend that you use the existing JSON file as a baseline for your custom mapping, and customize as necessary. The field mapping file can be saved anywhere on the server, providing that the Unix user running the server (usually "www-data") has read access to it.
 
+Each field mapping definition is a single JSON object, and includes the following parameters:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+|Parameter Name | Description|
+|---- | -----|
+|cmsName | Name of Magento field (case sensitive). When mapping a Gigya user field to a Magento custom field, you need to indicate that this is a custom field, by adding the prefix "custom_" to the cmsName, e.g. "custom_vipCustomer".|
+|cmsType | The field data type in Magento - int (short/long), string (varchar(X)), date, Boolean, text.|
+|gigyaName | Name of Gigya field (case sensitive).|
+|gigyaType | The field data type in Gigya.|
+|direction | The direction of the field mapping. Supported values:g2cms - syncs values from Gigya into Magento's database. Any modification perfomed on Magento's side can be overwritten by the data in Gigya.cms2g - syncs values from Magneto into Gigya's database. Any modification perfomed on Gigya's side can be overwritten by the data in Magento.both - bi-directional sync<br />**Note:** When using Offline Sync, the only supported direction is g2cms. If both is defined, then it will sync only from CDC to the CMS, and if cms2g is defined, the entire entry will be ignored.|
+
+**Example**: The following file maps the **profile.nickname** field from Gigya to the **prefix** field in Magento and the **data.middle_name** field from Gigya to the **middlename** field in Magento:
+
+`[ 
+  {
+    "cmsName": "prefix",
+    "cmsType": "text",
+    "gigyaName": "profile.nickname",
+    "gigyaType": "string",
+    "direction": "both"
+  },
+  {
+    "cmsName": "middlename",
+    "cmsType": "text",
+    "gigyaName": "data.middle_name",
+    "gigyaType": "string",
+    "direction": "both"
+  }
+]`
+
+# Reference the JSON File
+
+Once your file is saved, reference it in the field mapping module.
+
+1. In Magento, navigate to **Stores > Configuration > Gigya Identity Management > Field Mapping**.
+
+2. Specify the full path and file name of the field mapping JSON file.
+
+3. Click **Save Config**.
+
+## Offline Sync
+
+To enable syncing of a user's data within the CMS to data stored in CDC, enable Offline Sync and configure it accordingly. This may be especially useful for maintaining Consent statements in real-time between CDC and the CMS data.
+
+## Use Hook to Transform Data
+
+In some cases, you may want to map fields between Gigya and Magento that have different types, or that have different logic. For example, gender in Magento is an integer, with 3 possible values: "1" for male, "2" for female, "3" for undefined. The corresponding Gigya gender field is a string, that accepts "m", "f" and "u". An example of a field having the same type but different logic is date of birth: at Gigya, this is comprised of 3 separate fields, one each for day, month and year. At Magento, this is one field.
+
+The GConnector includes two hooks that can be used to transform the data in these cases.
+
+**Hook: gigya_pre_field_mapping**
+
+Fired upon synchronization from Gigya to Magento.
+
+Parameters:
+
+- **gigya_user** - the Gigya user object.
+- **customer** - an empty Magento user object.
+
+**Hook: pre_sync_to_gigya**
+
+Fired upon synchronization from Magento to Gigya.
+
+Parameters:
+
+- **customer** - the Magento user object.
+- **gigya_user** - an empty Gigya user object.
+
+The following is an example of how to add custom data transformation hooks.
+
+Default **CMS Sync** Field Mapping
+
+`<?php
+/**
+ *
+ */
+ 
+namespace Gigya\GigyaIM\Observer;
+ 
+use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaUser;
+use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaProfile;
+use Magento\Framework\Event\ObserverInterface;
+use Magento\Customer\Model\Data\Customer;
+use Magento\Framework\Event\Observer;
+ 
+/**
+ * DefaultCMSSyncFieldMapping
+ *
+ * Default g2cms field mapping implementation. For now only attributes gender and date of birth (dob)
+ *
+ * To be effective one have to declare this observer on event 'gigya_pre_field_mapping'.
+ */
+class DefaultCMSSyncFieldMapping implements ObserverInterface
+{
+    /**
+     * Method execute
+     *
+     * @param Observer $observer
+     */
+    public function execute(Observer $observer)
+    {
+        /** @var GigyaUser $gigyaUser */
+        $gigyaUser = $observer->getData('gigya_user');
+ 
+        /** @var GigyaProfile $gigyaProfile */
+        $gigyaProfile = $gigyaUser->getProfile();
+        /** @var Customer $magentoCustomer */
+        $magentoCustomer = $observer->getData('customer');
+ 
+        // 'Translate' the gender code from Gigya to Magento value
+        switch ($gigyaProfile->getGender()) {
+            case 'm':
+                $magentoCustomer->setGender('1');
+                break;
+ 
+            case 'f':
+                $magentoCustomer->setGender('2');
+                break;
+ 
+            default:
+                $magentoCustomer->setGender('3');
+        }
+ 
+        // 'Translate' the date of birth code from Gigya to Magento value
+        $birthDay = $gigyaProfile->getBirthDay();
+        $birthMonth = $gigyaProfile->getBirthMonth();
+        $birthYear = $gigyaProfile->getBirthYear();
+ 
+        if ($birthDay && $birthMonth && $birthYear) {
+            $magentoCustomer->setDob(
+                sprintf(
+                    '%s-%s-%s',
+                    $birthYear,
+                    str_pad($birthMonth, 2, '0', STR_PAD_LEFT),
+                    str_pad($birthDay, 2, '0', STR_PAD_LEFT)
+                )
+            );
+        }
+ 
+        // 'Translate' the subscribe boolean code from Gigya to Magento value
+        $customerData = $gigyaUser->getData('subscribe');
+        if (isset($customerData['subscribe'])) {
+            if ($customerData['subscribe'] === 'false') {
+                $gigyaUser->setData(array_merge($customerData, ['subscribe' => 0, 'data' => ['subscribe' => 0]]));
+            }
+            if ($customerData['subscribe'] === 'true') {
+                $gigyaUser->setData(array_merge($customerData, ['subscribe' => 1, 'data' => ['subscribe' => 1]]));
+            }
+        }
+ 
+        // Test kids
+        $gigyaData = $gigyaUser->getData();
+        if (array_key_exists('kids', $gigyaData)) {
+            $kidValue = $gigyaData['kids'];
+            if ($kidValue === 'Kid1') {
+                $magentoCustomer->setData('gigya_first_kid', 'Hello!');
+            }
+        }
+ 
+        // Test subscription
+        $subscription = $gigyaUser->getSubscriptionById('june11th_01');
+        if ($subscription) {
+            $food = array('hpouhf');
+            $magentoCustomer->setData('gigya_pets_nickname', json_encode($food));
+        }
+    }
+}`
+
+Default **Gigya Sync** Field Mapping
+
+`<?php
+/**
+ *
+ */
+ 
+namespace Gigya\GigyaIM\Observer;
+ 
+use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaSubscription;
+use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaSubscriptionContainer;
+use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaUser;
+use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaProfile;
+use Magento\Customer\Model\Data\Customer;
+use Magento\Framework\Event\ObserverInterface;
+use Magento\Framework\Event\Observer;
+ 
+/**
+ * DefaultCMSSyncFieldMapping
+ *
+ * Default cms2g field mapping implementation. For now only attributes gender and date of birth (BirthDay BirthMonth BirthYear)
+ *
+ * To be effective one have to declare this observer on event 'pre_sync_to_gigya'.
+ *
+ */
+class DefaultGigyaSyncFieldMapping implements ObserverInterface
+{
+    /**
+     * Method execute
+     *
+     * @param Observer $observer
+     */
+    public function execute(Observer $observer)
+    {
+        /** @var GigyaUser $gigyaUser */
+        $gigyaUser = $observer->getData('gigya_user');
+ 
+        /** @var Customer $magentoCustomer */
+        $magentoCustomer = $observer->getData('customer');
+        /** @var GigyaProfile $gigyaProfile */
+        $gigyaProfile = $gigyaUser->getProfile();
+ 
+        // 'Translate' the gender code from Magento to Gigya value
+        switch($magentoCustomer->getGender()) {
+            case 1:
+                $gigyaProfile->setGender('m');
+                break;
+ 
+            case 2:
+                $gigyaProfile->setGender('f');
+                break;
+ 
+            default:
+                $gigyaProfile->setGender('u');
+        }
+ 
+        // 'Translate' the date of birth code from Gigya to Magento value
+        $dob = $magentoCustomer->getDob();
+ 
+        if ($dob !== null && trim($dob) !== '') {
+            $date = new \Zend_Date($dob, 'YYYY-MM-dd');
+            $birthYear = (int)$date->get(\Zend_Date::YEAR);
+            $birthMonth = (int)$date->get(\Zend_Date::MONTH);
+            $birthDay = (int)$date->get(\Zend_Date::DAY);
+ 
+            $gigyaProfile->setBirthDay($birthDay);
+            $gigyaProfile->setBirthMonth($birthMonth);
+            $gigyaProfile->setBirthYear($birthYear);
+        }
+ 
+        // Test kids
+        $kidValue = $magentoCustomer->getCustomAttribute('gigya_first_kid')->getValue();
+        if ($kidValue === 'Kid1') {
+            $gigyaUser->setData(array('kids' => 'Kid2'));
+        }
+ 
+        // Test subscription
+        $subscription = new GigyaSubscription(null);
+        $subscription->setTags('["dsofuhdspu","dsfhdf","gqsfdqsf","qdfdsfdqsf"]');
+        $gigyaUser->addSubscription('june11th_01', $subscription);
+    }
+}`
+
+# Session Management
+
+## Session Synchronization between the Platforms
+
+When the GConnector is configured, the Magento user session mirrors the Gigya user session:
+
+- When a user logs into Gigya in your site, they are also logged into Magento.
+- When a user logs out from Gigya, they are also logged out from Magento.
+
+## Session Expiration
+
+To configure the length of the users' session:
+
+1. Go to **Stores > Configuration > Gigya Identity Management** and select **Session Management**.
+2. In the Session Management configuration window, under **Mode**, choose between a fixed or extended mode.
+    - Fixed: The duration of the session equals to the defined session duration. Once that time has passed, the user is logged out.
+    - Extended: The session is restarted when the user performs actions that entail calls to the server.
+3. Specify the **Session Duration**.
+4. Save configurations.
+
+> **Note:**
+> 
+> Gigya recommends using dynamic sessions whenever inside an SSO group. For additional information, see [Managing Session Expiration](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4164ae5a70b21014bbc5a10ce4041860.html?).
+> 
+> To enable single-logout for a site group, see [GConnector Single Logout In SSO Groups](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4157e8c970b21014bbc5a10ce4041860.html?).
 
 
 
