@@ -128,14 +128,14 @@ The connector implements RaaS Login by providing a new customer_account_login.xm
 <img src="https://dev.gigyademo.com/images/github/Magento2/See%20the%20relevant%20code%20in%20the%20Extension.png"> See the relevant code in the Extension:
 
  | Code| 
--- | -- | 
-File |`<Gigya Extension root>/view/frontend/layout/customer_account_login.xml`
-Code Snippet  | `<referenceContainer name="content">
+---- | ---- | 
+File |`<Gigya Extension root>/view/frontend/layout/customer_account_login.xml`|
+Code Snippet  | `<referenceContainer name="content">|
     <referenceContainer name="customer.login.container" remove="true" />
     <block class="Gigya\GigyaIM\Block\Form\GigyaLogin" name="gigya_customer_form_login"
         template="Gigya_GigyaIM::gigya_login.phtml">
     </block>
-</referenceContainer>`
+</referenceContainer>`|
 Description |First, the layout file references Magento's original customer.login.container container and removes it.<br />Then a new block is defined using:<br />
 The PHP code from <Gigya Extension root>/Block/Form/GigyaLogin.php<br />The script from <Gigya Extension root>/view/frontend/templates/gigya_login.phtml. |
 
@@ -146,7 +146,7 @@ The connector implements RaaS Edit Profile by providing a new customer_account_i
 <img src="https://dev.gigyademo.com/images/github/Magento2/See%20the%20relevant%20code%20in%20the%20Extension.png"> See the relevant code in the Extension:
 
  | Code| 
--- | -- | 
+---- | ---- | 
 File |`<Gigya Extension root>/view/frontend/layout/customer_account_index.xml`
 Code Snippet  | `<update handle="customer_account"/>
 <body>
