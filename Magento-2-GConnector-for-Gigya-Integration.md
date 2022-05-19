@@ -129,16 +129,88 @@ The connector implements RaaS Login by providing a new customer_account_login.xm
 
  | Code| 
 -- | -- | 
-File |`<Gigya Extension root>/view/frontend/layout/customer_account_create.xml`
+File |`<Gigya Extension root>/view/frontend/layout/customer_account_login.xml`
 Code Snippet  | `<referenceContainer name="content">
-    <!-- remove original registration form -->
+    <referenceContainer name="customer.login.container" remove="true" />
+    <block class="Gigya\GigyaIM\Block\Form\GigyaLogin" name="gigya_customer_form_login"
+        template="Gigya_GigyaIM::gigya_login.phtml">
+    </block>
+</referenceContainer>`
+Description |First, the layout file references Magento's original customer.login.container container and removes it.<br />Then a new block is defined using:<br />
+The PHP code from <Gigya Extension root>/Block/Form/GigyaLogin.php<br />The script from <Gigya Extension root>/view/frontend/templates/gigya_login.phtml. |
 
+# Gigya Update Profile
 
+The connector implements RaaS Edit Profile by providing a new customer_account_index.xml layout file that replaces Magento's default "Account Info" page.
 
+<img src="https://dev.gigyademo.com/images/github/Magento2/See%20the%20relevant%20code%20in%20the%20Extension.png"> See the relevant code in the Extension:
 
+ | Code| 
+-- | -- | 
+File |`<Gigya Extension root>/view/frontend/layout/customer_account_index.xml`
+Code Snippet  | `<update handle="customer_account"/>
+<body>
+    <referenceContainer name="content">
+        <block class="Gigya\GigyaIM\Block\Account\Dashboard\GigyaInfo" name="gigya_customer_account_dashboard_info"
+            as="gigya_info" template="Gigya_GigyaIM::account/dashboard/gigya_info.phtml" cacheable="false"/>
+    </referenceContainer>
+</body>`
+Description |A new block is defined using:<br />The PHP code from <Gigya Extension root>/Block/Account/Dashboard/GigyaInfo.php<br />The script from <Gigya Extension root>/view/frontend/templates/account/dashboard/gigya_info.phtml. |
 
+# How to Add RaaS Screen-Sets to Other Pages/Themes
 
+To implement RaaS screen-sets in other pages or in your own custom theme files, invoke the RaaS blocks as defined in the Gigya Extension's XML files above.
 
+For example, to implement the Gigya Login screen-set in a custom layout file, add the following code:
+
+        <block class="Gigya\GigyaIM\Block\Form\GigyaLogin" 
+        name="gigya_customer_form_login" template="Gigya_GigyaIM::gigya_login.phtml"> 
+        </block>
+
+# How to Customize the Screen-Set Options
+
+By default, the GConnector calls Gigya's default screen-sets and passes minimal parameters:
+
+<img src="https://dev.gigyademo.com/images/github/Magento2/See%20the%20relevant%20code%20in%20the%20Extension.png"> See the relevant code in the Extension:
+
+ | Code| 
+-- | -- | 
+File |In `<Gigya Extension root>/view/frontend/templates/ - gigya_login.phtml or gigya_register.phtml`
+Method |screenSetParams
+Code Snippet  | `var screenSetParams = {
+    screenSet: "Default-RegistrationLogin",
+    containerID: "gigya-login",
+    startScreen: "gigya-login-screen",
+    mobileScreenSet: "" // optional - for using separate mobile screen-set.
+};`
+
+To configure screen-set parameters:
+
+1. Copy the relevant template file **(gigya_login.phtml**, **gigya_register.phtml**, or **gigya_info.phtml**) to the respective templates folder in your own theme.
+
+2. Edit your copy of the template file to change/add values in the **screenSetParams** object as needed.
+
+    For example:
+    - Change screenSet if you have created or renamed a screen-set when setting up RaaS in Gigya.
+    - Set containerID to the ID of a <div> element on the page in which you want the login or registration form to appear.
+
+        var screenSetParams = {
+        screenSet: "custom-RegistrationLogin",
+        containerID: "myDiv",
+        startScreen: "gigya-login-screen",
+        };
+
+    > **Note**
+    > 
+    > For full information about possible parameters and permitted values, see the [accounts.showScreenSet](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/413a5b7170b21014bbc5a10ce4041860.html?) documentation.
+
+3. In the file in which you invoke the screen-set block (see How to Add RaaS Screen-Sets to Other Pages/Themes), make sure to point to your theme's copy of the template file (template=**"<your theme path>**::gigya_login.phtml").
+
+    For example, if you copied and modified the gigya_login.phtml file into a theme called "MyTheme", invoke the screen-set as follows:
+
+        <block class="Gigya\GigyaIM\Block\Form\GigyaLogin" 
+        name="gigya_customer_form_login" template="MyTheme::gigya_login.phtml"> 
+        </block>
 
 
 
