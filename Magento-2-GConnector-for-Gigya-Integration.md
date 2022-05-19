@@ -508,13 +508,52 @@ To configure the length of the users' session:
 > 
 > To enable single-logout for a site group, see [GConnector Single Logout In SSO Groups](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4157e8c970b21014bbc5a10ce4041860.html?).
 
+# UID-Based Sync
 
+Data sync between Gigya and Magento is based on Gigya's UID. This way, user information is independent of any input provided by the user (such as name or email), and passed consistently between systems, so as to provide a seamless integration and improve the users' experience. The UID field is created automatically in Magento when installing the GConnector. When configuring Gigya for CMS integrations, the email is always the login identifier (included in the **loginID**).
 
+In Magento, the users' email serves as their identifier. Therefore, the email field in Magento is mapped to the emails stored in Gigya's **loginID**. This cannot be overridden by field mapping.
 
+The login/registration flows in this case require that at least one email that is recognized in Gigya as a login identifier is unique to the user. After a user logs in or registers, the flow is as follows:
 
+1. Following Gigya's **onLogin** event, the UID is passed.
 
+2. The GConnector checks if the UID exists in the Magento database:
 
+    - Login: If the UID exists in the database, the system makes sure that at least one of the emails in the **loginID** is unique to this user, logs the user in and sets that email address in Magento. If **all** of the user's **loginID** emails are saved to other users (other UIDs), the user will not be logged in, and will receive an error.
+    - Register: If the UID does not exist, the system makes sure that at least one of the emails in the loginID is unique to this user, registers a new user and sets that email address in Magento. If **all** of the user's **loginID** emails are saved to other users (other UIDs), the user will not be logged in, and will receive an error.
 
+> **Note:**
+> 
+> You can check to see whether users have a UID, or write a Gigya UID for users if it's missing in Magento. This information is stored in the customer_entity_varchar table. The UID is saved as a value linked to an attribute (#135), with the code gigya_uid.
+
+# Multi-Site Support
+
+The GConnector for Magento 2 supports multi-site installations, and single sign-on (SSO). On Magento, you should configure each site separately. Defining the sites as a group is done on Gigya. For more information, see [Site Groups and Single Sign-On](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4171e65270b21014bbc5a10ce4041860.html?).
+
+When configuring an SSO segment, the session management of all sites in the segment should share the same definition:
+
+- Fixed: when all sites in the segment are set to fixed session management, the start of the session is counted from the first site to which the user logged in.
+- Dynamic: when all sites in the segment are set to dynamic session management, the session is restarted with every call to the server. The best practice is to set the session duration to the same length for all sites that share an SSO segment.
+
+# Disable The Gconnector for a Site in a Group
+
+You can disable the Gigya GConnector on specific sites of a group by entering the **Gigya Identity Management > General Settings** tab for the site and changing the **Enabled** field to **No**.
+
+<img src="https://dev.gigyademo.com/images/github/Magento2/You%20can%20disable%20the%20Gigya%20GConnector%20on.png">
+
+# Logs
+
+The Gigya Extension's logs can be found inside the Magento system logs.
+
+- In **regular mode** (when Magento's debug mode is off), the Extension only logs its error messages, in the following structure:
+        
+        Date: <DATE>,kibana call id:<CALL ID>, API call: <API CALL>,Error: <GIGYA'S NATIVE ERROR MESSAGE>
+
+- In **debug mode** (when Magento's debug mode is activated), the Extension logs every call to the Gigya API as follows:
+    
+    - Request: The API call
+    - Response: The native response message/object
 
 
 
