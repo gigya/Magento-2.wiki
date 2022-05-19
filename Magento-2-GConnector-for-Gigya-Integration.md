@@ -30,10 +30,21 @@ The Gigya Extension for Magento 2.0 offers complete support of [Customer Identit
 
 <img src="https://dev.gigyademo.com/images/github/Magento2/The%20Gigya%20Extension%20for%20Magento%202.0%20offers.png">
 
-Sign-In page before | | Sign-In page with Gigya Extension Activated| 
--- | -- | -- | 
-<img src="">| <img src="https://dev.gigyademo.com/images/github/Magento2/arrow%20in%20diagram.png"> | <img src=""> | 
+> **Note:**
+> 
+> Before you can use RaaS in Magento 2.1, you have to configure your Gigya account. See [Setting Up RaaS in Your Gigya Account ](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416422df70b21014bbc5a10ce4041860.html?)for instructions.
 
+The Gigya Extension replaces the **sign-in, registration, and customer account info pages** in Magento's default theme (**<Magento root>/customer/view/frontend/layout/** folder) by providing **layout XML files** that override the default layout files.
+
+After installing, configure the basic Gigya settings in Magento:
+
+In the Magento admin console, go to **Stores > Configuration > Gigya Identity Management > General Settings**.
+
+<img src="https://dev.gigyademo.com/images/github/Magento2/In%20the%20Magento%20admin%20console,%20go%20to%20Stores.png">
+
+Enter the following details:
+
+<img src="https://dev.gigyademo.com/images/github/Magento2/Enter%20the%20following%20details.png">
 
 Required | Field | Default | Description
 -- | -- | -- | --
