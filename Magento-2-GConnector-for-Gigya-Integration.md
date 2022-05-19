@@ -107,10 +107,10 @@ The connector implements RaaS registration by providing a new **customer_account
 
 <img src="https://dev.gigyademo.com/images/github/Magento2/See%20the%20relevant%20code%20in%20the%20Extension.png"> See the relevant code in the Extension:
 
- | Code| 
--- | -- | 
-File |`<Gigya Extension root>/view/frontend/layout/customer_account_create.xml`
-Code Snippet  | `<referenceContainer name="content">
+| | Code| 
+|---- | ---- | 
+|File |`<Gigya Extension root>/view/frontend/layout/customer_account_create.xml`
+|Code Snippet  | `<referenceContainer name="content">
     <!-- remove original registration form -->
     <referenceBlock name="customer_form_register" remove="true" />
   
@@ -121,7 +121,7 @@ Code Snippet  | `<referenceContainer name="content">
             htmlTag="div" htmlClass="customer-form-before"/>
     </block>
 </referenceContainer>`
-Description | First, the layout file references Magento's original customer_form_register block and removes it.<br />Then a new block is defined using:<br />The PHP code from <Gigya Extension root>/Block/Form/GigyaRegister.php<br />The script from <Gigya Extension root>/view/frontend/templates/gigya_register.phtml.<br />The other RaaS functions are implemented in a similar way.
+|Description | First, the layout file references Magento's original customer_form_register block and removes it.<br />Then a new block is defined using:<br />The PHP code from <Gigya Extension root>/Block/Form/GigyaRegister.php<br />The script from <Gigya Extension root>/view/frontend/templates/gigya_register.phtml.<br />The other RaaS functions are implemented in a similar way.
 
 The connector implements RaaS Login by providing a new customer_account_login.xml layout file that replaces Magento's default "Sign In" page.
 
