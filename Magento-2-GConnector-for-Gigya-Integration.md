@@ -112,8 +112,7 @@ The connector implements RaaS registration by providing a new **customer_account
 |File |`<Gigya Extension root>/view/frontend/layout/customer_account_create.xml`
 |Code Snippet  | `<referenceContainer name="content">
     <!-- remove original registration form -->
-    <referenceBlock name="customer_form_register" remove="true" />
-  
+    <referenceBlock name="customer_form_register" remove="true" />  
     <block class="Gigya\GigyaIM\Block\Form\GigyaRegister" name="gigya_customer_form_register"
         template="Gigya_GigyaIM::gigya_register.phtml">
         <container name="form.additional.info" as="form_additional_info"/>
