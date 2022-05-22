@@ -5,3 +5,30 @@ If you are using Gigya's [Data Store](https://help.sap.com/docs/SAP_CUSTOMER_DAT
 The DS Sync module pulls data from Gigya's Data Store and maps it into the user account database in Magento.
 
 Customers who only use Gigya's account storage, and do not use the Gigya Data Store service, do not have to install this additional module.
+
+# Installation and Implementation
+
+To implement DC sync, follow these steps:
+
+1.Download and save DS Sync | <img src="https://dev.gigyademo.com/images/github/Magento2/arrow%20in%20diagram.png"> | 2.Map fields | <img src="https://dev.gigyademo.com/images/github/Magento2/arrow%20in%20diagram.png"> | 3.Select Method | <img src="https://dev.gigyademo.com/images/github/Magento2/arrow%20in%20diagram.png"> | 4.Enable Module | 
+---- | ---- | ---- | --- | ---- | --- | ---- | 
+
+# 1. Download and Save DS Sync
+
+1. Download the DS module for Magento 2.1 [here](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fdevelopers.gigya.com%2Fdownload%2Fattachments%2F38865176%2FMagento-2-DS-master.zip%253fversion%3D1%26modificationDate%3D1508321166000%26api%3Dv2).
+
+2. In the Magento root folder, create the following folder structure (the "app" directory should already exist): app/code/Gigya/GigyaDS.
+
+3. Unzip the module into this directory.
+
+# 2. Map Fields
+
+Map the fields whose data you wish to sync between the Data Store and Magento. This mapping will apply on the front-end, in the following scenarios:
+
+- New user registers
+
+- Existing user logs in
+
+- User edits their profile
+
+Each field mapping definition is a single JSON object, and includes the following parameters:
