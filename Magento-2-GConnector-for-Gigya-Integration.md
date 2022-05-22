@@ -87,7 +87,7 @@ $# Configuring Screens in the Magento Admin Console
     a. Select the **Sync Data** option if you want any data entered by the user synced to Magento when the form successfully completes. Synchronization is done in accordance with the configured [field mapping schema](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416435cb70b21014bbc5a10ce4041860.html?).
 5. Click **Save Config**.
 
-<img src="https://dev.gigyademo.com/images/github/Magento2/Click%20Save%20Config..png">
+> <img src="https://dev.gigyademo.com/images/github/Magento2/Click%20Save%20Config..png">
 
 # Configure Display of Configured Screen-Sets
 
