@@ -555,159 +555,65 @@ The Gigya Extension's logs can be found inside the Magento system logs.
     - Request: The API call
     - Response: The native response message/object
 
+# Single Sign-On (SSO)
 
+The Extension supports Single Sign-On (SSO), meaning that you can define two or more of your Magento stores as a site group with shared login sessions. For more information and instructions, see [Site Groups and Single Sign-On](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4171e65270b21014bbc5a10ce4041860.html?) in the Gigya documentation.
 
+# User Deletion
 
+This module supports user deletion. To enable user deletion, you must first [configure an AWS bucket](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417d97b570b21014bbc5a10ce4041860.html?).
 
+You can remove users in one of two ways:
 
+- Full delete
+- Tag deleted user
 
+Choosing **Full delete** is not recommended, as it runs completely automatically and deleted users can never be recovered. This means that if you accidentally delete a user that has an active invoice, there will be no way to recover the user's information.
 
+It is recommended to choose the **Tag deleted user** option. This will add a flag to the user that you can then run a cron job on, so you can ensure that there are no outstanding business-related issues that require the user's data, and then you can delete the user.
 
+To enable user deletion:
 
+1. Go to the **User Deletion** tab of the **Gigya Identity Management** module.
 
+2. Set the **Enabled** field to **Yes**.
 
+3. Set **Deletion Type** to **Tag deleted user**.
 
+4. Set the **Job Frequency** you prefer.
 
+5. Enter an **Email on Success** email address; this is required and must be a valid email address.
 
+6. Optionally, add an **Email on Failure** email address.
 
+7. Finally, add the details to your [AWS bucket](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417d97b570b21014bbc5a10ce4041860.html?) where the CSV file from Gigya IDX is stored.
 
+    You can also find a deletion log in magento/var/log.
 
+<img src="https://dev.gigyademo.com/images/github/Magento2/You%20can%20also%20find%20a%20deletion%20log.png">
 
+# Troubleshooting
 
+## General
 
+- The server clock must be set to GMT+0, otherwise errors and unexpected behaviors may occur. We recommend using NTP daemon to ensure that the server time is accurate.
 
+- Gigya screen-sets must entirely replace any login, registration, etc., screen provided by the CMS. The CMS registration, login and edit profile screens should not be rendered at all. Otherwise, the Gigya screen is placed inside the CMS screen and both will behave unexpectedly.
 
+- After changing the value of the application key, you must re-enter the application secret.
 
+## Magento-Related Troubleshooting
 
+You can test to see whether the module is installed correctly by logging into a site where the GConnector is installed using Gigya screens, then opening the browser's developer tools and typing gigyaCMS.authenticated. If you have logged in successfully, this should return "true".
 
+|Issue | Possible Solution|
+|-- | --|
+|When loading the site, a "Service Temporarily Unavailable" message is displayed. | Sometimes Magento fails to delete the .maintenance flag after performing maintenance tasks.To delete it:Navigate to the var folder under site rootCheck if the .maintenance.flag file exists (e.g. by typing ls -a)If it exists, delete it and reload the site.|
+|Magento doesn't load correctly after changes have been made. | To clear all cache or generated files, clean the following folders, except for .htaccess files:pub/staticvar/cachevar/generation|
+|When trying to log into the admin console the following message is displayed: "You did not sign in correctly or your account is temporarily disabled". | Run the following command from the Magento root folder:`php bin/magento admin:user:unlock <username>`|
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- After installation be sure that you have run:
+    - php bin/magento setup:upgrade
+- Then clear the cache using both:
+    - php bin/magento cache:clean
+    - php bin/magento cache:flush
