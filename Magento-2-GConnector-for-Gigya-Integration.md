@@ -120,12 +120,8 @@ The connector implements RaaS Login by providing a new **customer_account_login.
 | | Code| 
 |---- | ---- | 
 |File |**<Gigya Extension root>/view/frontend/layout/customer_account_login.xml**|
-| Code Snippet | `<referenceContainer name="content">| <referenceContainer name="customer.login.container" remove="true" />
-    <block class="Gigya\GigyaIM\Block\Form\GigyaLogin" name="gigya_customer_form_login"
-        template="Gigya_GigyaIM::gigya_login.phtml">
-    </block>
-</referenceContainer>`|
-| Description |First, the layout file references Magento's original customer.login.container container and removes it.<br />Then a new block is defined using:<br />- The PHP code from **<Gigya Extension root>/Block/Form/GigyaLogin.php**<br />**- The script from <Gigya Extension root>/view/frontend/templates/gigya_login.phtml.** |
+| Code Snippet | `<referenceContainer name="content">| <referenceContainer name="customer.login.container" remove="true" /> <block class="Gigya\GigyaIM\Block\Form\GigyaLogin" name="gigya_customer_form_login" template="Gigya_GigyaIM::gigya_login.phtml"> </block> </referenceContainer>`|
+| Description |First, the layout file references Magento's original customer.login.container container and removes it.<br />Then a new block is defined using:<br />- The PHP code from **<Gigya Extension root>/Block/Form/GigyaLogin.php** <br />- The script from **<Gigya Extension root>/view/frontend/templates/gigya_login.phtml.** |
 
 # Gigya Update Profile
 
