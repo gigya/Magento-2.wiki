@@ -17,16 +17,12 @@ Magento requires that the customer email be unique, and you will need to adjust 
 2. Set the **Link Accounts Support** to "All identities" - This will make sure uniqueness of email in the system. If any account on the system uses the email entered by the user as a login identifier, the user is prompted to link the social network to that account.
 
 > :memo: **Note:**
-
 > 
 > Note that the screen-set names used in your Gigya Extension code are the default screen-set names currently used for new sites in Gigya.
-
 > 
 > If you have changed your screen-set names in Gigya or created new ones you want to use, you must change the Extension code accordingly (see [How to Customize Screen-Set Options](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416435cb70b21014bbc5a10ce4041860.html?)).
-
 > 
 > In addition:
-
 >
 > - If your site was added in the Gigya console before February 2015, you need to [upgrade your screen-sets in Gigya console](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4150730070b21014bbc5a10ce4041860.html?).
 >
@@ -83,6 +79,5 @@ To set these fields as required in the RaaS forms:
 4. Click Save.
 
 > :memo: **Note:**
-
 > 
 > To test your RaaS settings, go to your front-end site and click the **Login** link. This link should pop up the RaaS login screen.
