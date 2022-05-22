@@ -164,8 +164,8 @@ To configure screen-set parameters:
 2. Edit your copy of the template file to change/add values in the **screenSetParams** object as needed.
 
     For example:
-    - Change screenSet if you have created or renamed a screen-set when setting up RaaS in Gigya.
-    - Set containerID to the ID of a <div> element on the page in which you want the login or registration form to appear.
+    - Change **screenSet** if you have created or renamed a screen-set when setting up RaaS in Gigya.
+    - Set **containerID** to the ID of a <div> element on the page in which you want the login or registration form to appear.
 
         var screenSetParams = {
         screenSet: "custom-RegistrationLogin",
