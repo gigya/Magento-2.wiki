@@ -41,3 +41,25 @@ Required | Key | Description |
 |<img src="https://dev.gigyademo.com/images/github/Magento1/selected%20circle.png"> | **gigyaType** | The field data type in Gigya (e.g., string).
 |<img src="https://dev.gigyademo.com/images/github/Magento1/selected%20circle.png"> | **custom** | An array in which to specify the Data Store **oid** parameter.
 
+**Example:** The following file maps the **ds.test.data** field from Gigya DS to a field called **custom2** in Magento:
+
+        [
+            {
+                "cmsName": "custom_pet_nickname",
+                "cmsType": "string",
+                "gigyaName": "ds.pets.nickname",
+                "gigyaType": "string",
+                "custom": {
+                    "old": "gigya_pets"
+                }
+            },
+            {
+                "cmsName": "custom_pet_animaltype",
+                "cmsType": "string",
+                "gigyaName": "ds.pets.animalType",
+                "gigyaType": "string",
+                "custom": {
+                    "old": "gigya_pets"
+                }
+            }
+        ]
