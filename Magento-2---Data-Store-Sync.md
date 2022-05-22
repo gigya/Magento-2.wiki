@@ -32,3 +32,12 @@ Map the fields whose data you wish to sync between the Data Store and Magento. T
 - User edits their profile
 
 Each field mapping definition is a single JSON object, and includes the following parameters:
+
+Required | Key | Description |
+| ---- | ---- | ---- |
+|<img src="https://dev.gigyademo.com/images/github/Magento1/selected%20circle.png"> | **cmsName** | Name of the field in Magento (case sensitive). If you are mapping custom EAV attributes (e.g. attributes added by installing additional modules), these attributes must be prefixed by "custom_". For example: `"cmsName": "custom_pet_name"`
+|<img src="https://dev.gigyademo.com/images/github/Magento1/selected%20circle.png"> | **cmsType** | The field data type in Magento - int (short/long), string (varchar(X)), date, Boolean.
+|<img src="https://dev.gigyademo.com/images/github/Magento1/selected%20circle.png"> | **gigyaName** | Field in Gigya DS in the following format: **ds**.<type>.<fieldname> , where ds is fixed, and the type (table) and field name should be specified (case sensitive). |
+|<img src="https://dev.gigyademo.com/images/github/Magento1/selected%20circle.png"> | **gigyaType** | The field data type in Gigya (e.g., string).
+|<img src="https://dev.gigyademo.com/images/github/Magento1/selected%20circle.png"> | **custom** | An array in which to specify the Data Store **oid** parameter.
+
