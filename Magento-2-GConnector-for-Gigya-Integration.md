@@ -30,7 +30,7 @@ The Gigya Extension for Magento 2.0 offers complete support of [Customer Identit
 
 <img src="https://dev.gigyademo.com/images/github/Magento2/The%20Gigya%20Extension%20for%20Magento%202.0%20offers.png">
 
-> **Note:**
+> :memo: **Note:**
 > 
 > Before you can use RaaS in Magento 2.1, you have to configure your Gigya account. See [Setting Up RaaS in Your Gigya Account ](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416422df70b21014bbc5a10ce4041860.html?)for instructions.
 
