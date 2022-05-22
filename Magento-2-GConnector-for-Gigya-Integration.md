@@ -353,6 +353,7 @@ Default **CMS Sync** Field Mapping
                         $gigyaUser->setData(array_merge($customerData, ['subscribe' => 1, 'data' => ['subscribe' => 1]]));
                     }
                 } 
+
         // Test kids
         $gigyaData = $gigyaUser->getData();
         if (array_key_exists('kids', $gigyaData)) {
@@ -369,90 +370,90 @@ Default **CMS Sync** Field Mapping
                     $magentoCustomer->setData('gigya_pets_nickname', json_encode($food));
                 }
             }
-        }</code>
+        }
 
 Default **Gigya Sync** Field Mapping
 
-`<?php
-/**
- *
- */
+        <?php
+        /**
+         *
+         */
+         
+        namespace Gigya\GigyaIM\Observer;
+         
+        use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaSubscription;
+        use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaSubscriptionContainer;
+        use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaUser;
+        use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaProfile;
+        use Magento\Customer\Model\Data\Customer;
+        use Magento\Framework\Event\ObserverInterface;
+        use Magento\Framework\Event\Observer;
  
-namespace Gigya\GigyaIM\Observer;
+        /**
+         * DefaultCMSSyncFieldMapping
+         *
+         * Default cms2g field mapping implementation. For now only attributes gender and date of birth (BirthDay BirthMonth BirthYear)
+         *
+         * To be effective one have to declare this observer on event 'pre_sync_to_gigya'.
+         *
+         */
+        class DefaultGigyaSyncFieldMapping implements ObserverInterface
+        {
+            /**
+             * Method execute
+             *
+             * @param Observer $observer
+             */
+            public function execute(Observer $observer)
+            {
+                /** @var GigyaUser $gigyaUser */
+                $gigyaUser = $observer->getData('gigya_user');
  
-use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaSubscription;
-use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaSubscriptionContainer;
-use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaUser;
-use Gigya\GigyaIM\Helper\CmsStarterKituser\GigyaProfile;
-use Magento\Customer\Model\Data\Customer;
-use Magento\Framework\Event\ObserverInterface;
-use Magento\Framework\Event\Observer;
+                /** @var Customer $magentoCustomer */
+                $magentoCustomer = $observer->getData('customer');
+                /** @var GigyaProfile $gigyaProfile */
+                $gigyaProfile = $gigyaUser->getProfile();
  
-/**
- * DefaultCMSSyncFieldMapping
- *
- * Default cms2g field mapping implementation. For now only attributes gender and date of birth (BirthDay BirthMonth BirthYear)
- *
- * To be effective one have to declare this observer on event 'pre_sync_to_gigya'.
- *
- */
-class DefaultGigyaSyncFieldMapping implements ObserverInterface
-{
-    /**
-     * Method execute
-     *
-     * @param Observer $observer
-     */
-    public function execute(Observer $observer)
-    {
-        /** @var GigyaUser $gigyaUser */
-        $gigyaUser = $observer->getData('gigya_user');
+                // 'Translate' the gender code from Magento to Gigya value
+                switch($magentoCustomer->getGender()) {
+                    case 1:
+                        $gigyaProfile->setGender('m');
+                        break;
  
-        /** @var Customer $magentoCustomer */
-        $magentoCustomer = $observer->getData('customer');
-        /** @var GigyaProfile $gigyaProfile */
-        $gigyaProfile = $gigyaUser->getProfile();
+                    case 2:
+                        $gigyaProfile->setGender('f');
+                        break;
  
-        // 'Translate' the gender code from Magento to Gigya value
-        switch($magentoCustomer->getGender()) {
-            case 1:
-                $gigyaProfile->setGender('m');
-                break;
+                    default:
+                        $gigyaProfile->setGender('u');
+                }
  
-            case 2:
-                $gigyaProfile->setGender('f');
-                break;
+                // 'Translate' the date of birth code from Gigya to Magento value
+                $dob = $magentoCustomer->getDob();
  
-            default:
-                $gigyaProfile->setGender('u');
+                if ($dob !== null && trim($dob) !== '') {
+                    $date = new \Zend_Date($dob, 'YYYY-MM-dd');
+                    $birthYear = (int)$date->get(\Zend_Date::YEAR);
+                    $birthMonth = (int)$date->get(\Zend_Date::MONTH);
+                    $birthDay = (int)$date->get(\Zend_Date::DAY);
+ 
+                    $gigyaProfile->setBirthDay($birthDay);
+                    $gigyaProfile->setBirthMonth($birthMonth);
+                    $gigyaProfile->setBirthYear($birthYear);
+                }
+ 
+                // Test kids
+                $kidValue = $magentoCustomer->getCustomAttribute('gigya_first_kid')->getValue();
+                if ($kidValue === 'Kid1') {
+                    $gigyaUser->setData(array('kids' => 'Kid2'));
+                }
+ 
+                // Test subscription
+                $subscription = new GigyaSubscription(null);
+                $subscription->setTags('["dsofuhdspu","dsfhdf","gqsfdqsf","qdfdsfdqsf"]');
+                $gigyaUser->addSubscription('june11th_01', $subscription);
+            }
         }
- 
-        // 'Translate' the date of birth code from Gigya to Magento value
-        $dob = $magentoCustomer->getDob();
- 
-        if ($dob !== null && trim($dob) !== '') {
-            $date = new \Zend_Date($dob, 'YYYY-MM-dd');
-            $birthYear = (int)$date->get(\Zend_Date::YEAR);
-            $birthMonth = (int)$date->get(\Zend_Date::MONTH);
-            $birthDay = (int)$date->get(\Zend_Date::DAY);
- 
-            $gigyaProfile->setBirthDay($birthDay);
-            $gigyaProfile->setBirthMonth($birthMonth);
-            $gigyaProfile->setBirthYear($birthYear);
-        }
- 
-        // Test kids
-        $kidValue = $magentoCustomer->getCustomAttribute('gigya_first_kid')->getValue();
-        if ($kidValue === 'Kid1') {
-            $gigyaUser->setData(array('kids' => 'Kid2'));
-        }
- 
-        // Test subscription
-        $subscription = new GigyaSubscription(null);
-        $subscription->setTags('["dsofuhdspu","dsfhdf","gqsfdqsf","qdfdsfdqsf"]');
-        $gigyaUser->addSubscription('june11th_01', $subscription);
-    }
-}`
 
 # Session Management
 
