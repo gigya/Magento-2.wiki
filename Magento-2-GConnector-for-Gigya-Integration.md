@@ -187,11 +187,11 @@ To configure screen-set parameters:
 
 ## Using Gigya Screens for Guest Checkout
 
-If [guest checkout is disabled in the Magento admin](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fdocs.magento.com%2Fm2%2Fee%2Fuser_guide%2Fsales%2Fcheckout-guest.html), when a user clicks Proceed to Checkout, Gigya's login/registration screen will pop up.
+If [guest checkout is disabled in the Magento admin](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fdocs.magento.com%2Fm2%2Fee%2Fuser_guide%2Fsales%2Fcheckout-guest.html), when a user clicks **Proceed to Checkout**, Gigya's login/registration screen will pop up.
 
 ## Field Mapping
 
-##Default Mapping
+## Default Mapping
 
 The GConnector references a default JSON file that maps the data of the following fields from Gigya to Magento:
 
