@@ -173,7 +173,7 @@ To configure screen-set parameters:
         startScreen: "gigya-login-screen",
         };
 
-    > **Note**
+    > :memo: **Note**
     > 
     > For full information about possible parameters and permitted values, see the [accounts.showScreenSet](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/413a5b7170b21014bbc5a10ce4041860.html?) documentation.
 
@@ -214,7 +214,7 @@ Each field mapping definition is a single JSON object, and includes the followin
 |cmsType | The field data type in Magento - int (short/long), string (varchar(X)), date, Boolean, text.|
 |gigyaName | Name of Gigya field (case sensitive).|
 |gigyaType | The field data type in Gigya.|
-|direction | The direction of the field mapping. Supported values:<br />- g2cms - syncs values from Gigya into Magento's database. Any modification performed on Magento's side can be overwritten by the data in Gigya.<br />- cms2g - syncs values from Magneto into Gigya's database. Any modification performed on Gigya's side can be overwritten by the data in Magento.<br />- both - bi-directional sync<br />**Note:** When using Offline Sync, the only supported direction is g2cms. If **both** is defined, then it will sync **only** from CDC to the CMS, and if cms2g is defined, the entire entry will be ignored.|
+|direction | The direction of the field mapping. Supported values:<br />- g2cms - syncs values from Gigya into Magento's database. Any modification performed on Magento's side can be overwritten by the data in Gigya.<br />- cms2g - syncs values from Magneto into Gigya's database. Any modification performed on Gigya's side can be overwritten by the data in Magento.<br />- both - bi-directional sync<br />:memo:**Note:** When using Offline Sync, the only supported direction is g2cms. If **both** is defined, then it will sync **only** from CDC to the CMS, and if cms2g is defined, the entire entry will be ignored.|
 
 **Example**: The following file maps the **profile.nickname** field from Gigya to the **prefix** field in Magento and the **data.middle_name** field from Gigya to the **middlename** field in Magento:
 
@@ -475,7 +475,7 @@ To configure the length of the users' session:
 3. Specify the **Session Duration**.
 4. Save configurations.
 
-> **Note:**
+> :memo: **Note:**
 > 
 > Gigya recommends using dynamic sessions whenever inside an SSO group. For additional information, see [Managing Session Expiration](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4164ae5a70b21014bbc5a10ce4041860.html?).
 > 
@@ -496,7 +496,7 @@ The login/registration flows in this case require that at least one email that i
     - Login: If the UID exists in the database, the system makes sure that at least one of the emails in the **loginID** is unique to this user, logs the user in and sets that email address in Magento. If **all** of the user's **loginID** emails are saved to other users (other UIDs), the user will not be logged in, and will receive an error.
     - Register: If the UID does not exist, the system makes sure that at least one of the emails in the loginID is unique to this user, registers a new user and sets that email address in Magento. If **all** of the user's **loginID** emails are saved to other users (other UIDs), the user will not be logged in, and will receive an error.
 
-> **Note:**
+> :memo: **Note:**
 > 
 > You can check to see whether users have a UID, or write a Gigya UID for users if it's missing in Magento. This information is stored in the customer_entity_varchar table. The UID is saved as a value linked to an attribute (#135), with the code gigya_uid.
 
