@@ -110,24 +110,22 @@ The connector implements RaaS registration by providing a new **customer_account
 | | Code| 
 |---- | ---- | 
 |File |**<Gigya Extension root>/view/frontend/layout/customer_account_create.xml**|
-|Code Snippet | `<referenceContainer name="content">''<!-- remove original registration form -->``<referenceBlock name="customer_form_register" remove="true" />``<block class="Gigya\GigyaIM\Block\Form\GigyaRegister" name="gigya_customer_form_register"``template="Gigya_GigyaIM::gigya_register.phtml">``<container name="form.additional.info" as="form_additional_info"/>``<container name="customer.form.register.fields.before" as="form_fields_before" label="Form Fields Before"``htmlTag="div" htmlClass="customer-form-before"/``</block>``</referenceContainer>`|
-|Description | First, the layout file references Magento's original customer_form_register block and removes it.<br />Then a new block is defined using:<br />The PHP code from **<Gigya Extension root>/Block/Form/GigyaRegister.php**<br />The script from **<Gigya Extension root>/view/frontend/templates/gigya_register.phtml.**<br />The other RaaS functions are implemented in a similar way.|
+|Code Snippet | `<referenceContainer name="content"><!-- remove original registration form --><referenceBlock name="customer_form_register" remove="true" /><block class="Gigya\GigyaIM\Block\Form\GigyaRegister" name="gigya_customer_form_register"template="Gigya_GigyaIM::gigya_register.phtml"><container name="form.additional.info" as="form_additional_info"/><container name="customer.form.register.fields.before" as="form_fields_before" label="Form Fields Before"htmlTag="div" htmlClass="customer-form-before"/</block></referenceContainer>`|
+|Description | First, the layout file references Magento's original customer_form_register block and removes it.<br />Then a new block is defined using:<br />- The PHP code from **<Gigya Extension root>/Block/Form/GigyaRegister.php**<br />- The script from **<Gigya Extension root>/view/frontend/templates/gigya_register.phtml.**<br />The other RaaS functions are implemented in a similar way.|
 
-The connector implements RaaS Login by providing a new customer_account_login.xml layout file that replaces Magento's default "Sign In" page.
+The connector implements RaaS Login by providing a new **customer_account_login.xml** layout file that replaces Magento's default "Sign In" page.
 
 <img src="https://dev.gigyademo.com/images/github/Magento2/See%20the%20relevant%20code%20in%20the%20Extension.png"> See the relevant code in the Extension:
 
- | Code| 
----- | ---- | 
-File |`<Gigya Extension root>/view/frontend/layout/customer_account_login.xml`|
-Code Snippet  | `<referenceContainer name="content">|
-    <referenceContainer name="customer.login.container" remove="true" />
+| | Code| 
+|---- | ---- | 
+|File |**<Gigya Extension root>/view/frontend/layout/customer_account_login.xml**|
+| Code Snippet | `<referenceContainer name="content">| <referenceContainer name="customer.login.container" remove="true" />
     <block class="Gigya\GigyaIM\Block\Form\GigyaLogin" name="gigya_customer_form_login"
         template="Gigya_GigyaIM::gigya_login.phtml">
     </block>
 </referenceContainer>`|
-Description |First, the layout file references Magento's original customer.login.container container and removes it.<br />Then a new block is defined using:<br />
-The PHP code from <Gigya Extension root>/Block/Form/GigyaLogin.php<br />The script from <Gigya Extension root>/view/frontend/templates/gigya_login.phtml. |
+| Description |First, the layout file references Magento's original customer.login.container container and removes it.<br />Then a new block is defined using:<br />- The PHP code from **<Gigya Extension root>/Block/Form/GigyaLogin.php**<br />**- The script from <Gigya Extension root>/view/frontend/templates/gigya_login.phtml.** |
 
 # Gigya Update Profile
 
