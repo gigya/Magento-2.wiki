@@ -151,16 +151,11 @@ By default, the GConnector calls Gigya's default screen-sets and passes minimal 
 
 <img src="https://dev.gigyademo.com/images/github/Magento2/See%20the%20relevant%20code%20in%20the%20Extension.png"> See the relevant code in the Extension:
 
- | Code| 
--- | -- | 
-File |In `<Gigya Extension root>/view/frontend/templates/ - gigya_login.phtml or gigya_register.phtml`
-Method |screenSetParams
-Code Snippet  | `var screenSetParams = {
-    screenSet: "Default-RegistrationLogin",
-    containerID: "gigya-login",
-    startScreen: "gigya-login-screen",
-    mobileScreenSet: "" // optional - for using separate mobile screen-set.
-};`
+| | Code| 
+|-- | -- | 
+|File |In **<Gigya Extension root>/view/frontend/templates/ - gigya_login.phtml or gigya_register.phtml**|
+|Method |**screenSetParams**|
+Code Snippet  | `var screenSetParams = {screenSet: "Default-RegistrationLogin",containerID: "gigya-login",startScreen: "gigya-login-screen",mobileScreenSet: "" // optional - for using separate mobile screen-set.};`|
 
 To configure screen-set parameters:
 
