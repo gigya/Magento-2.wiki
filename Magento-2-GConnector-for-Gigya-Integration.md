@@ -214,7 +214,7 @@ Each field mapping definition is a single JSON object, and includes the followin
 |cmsType | The field data type in Magento - int (short/long), string (varchar(X)), date, Boolean, text.|
 |gigyaName | Name of Gigya field (case sensitive).|
 |gigyaType | The field data type in Gigya.|
-|direction | The direction of the field mapping. Supported values:g2cms - syncs values from Gigya into Magento's database. Any modification perfomed on Magento's side can be overwritten by the data in Gigya.cms2g - syncs values from Magneto into Gigya's database. Any modification perfomed on Gigya's side can be overwritten by the data in Magento.both - bi-directional sync<br />**Note:** When using Offline Sync, the only supported direction is g2cms. If both is defined, then it will sync only from CDC to the CMS, and if cms2g is defined, the entire entry will be ignored.|
+|direction | The direction of the field mapping. Supported values:<br />- g2cms - syncs values from Gigya into Magento's database. Any modification performed on Magento's side can be overwritten by the data in Gigya.<br />- cms2g - syncs values from Magneto into Gigya's database. Any modification performed on Gigya's side can be overwritten by the data in Magento.<br />- both - bi-directional sync<br />**Note:** When using Offline Sync, the only supported direction is g2cms. If **both** is defined, then it will sync **only** from CDC to the CMS, and if cms2g is defined, the entire entry will be ignored.|
 
 **Example**: The following file maps the **profile.nickname** field from Gigya to the **prefix** field in Magento and the **data.middle_name** field from Gigya to the **middlename** field in Magento:
 
