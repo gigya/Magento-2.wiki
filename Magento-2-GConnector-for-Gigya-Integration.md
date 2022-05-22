@@ -239,11 +239,11 @@ Each field mapping definition is a single JSON object, and includes the followin
 
 Once your file is saved, reference it in the field mapping module.
 
-    1. In Magento, navigate to **Stores > Configuration > Gigya Identity Management > Field Mapping**.
+1. In Magento, navigate to **Stores > Configuration > Gigya Identity Management > Field Mapping**.
 
-    2. Specify the full path and file name of the field mapping JSON file.
+2. Specify the full path and file name of the field mapping JSON file.
 
-    3. Click **Save Config**.
+3. Click **Save Config**.
 
 ## Offline Sync
 
