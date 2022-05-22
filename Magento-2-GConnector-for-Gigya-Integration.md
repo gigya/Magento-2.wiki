@@ -277,77 +277,82 @@ The following is an example of how to add custom data transformation hooks.
 
 Default **CMS Sync** Field Mapping
      
-<code>?php
-/**
- *
- */
-namespace Gigya\GigyaIM\Observer;
-use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaUser;
-use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaProfile;
-use Magento\Framework\Event\ObserverInterface;
-use Magento\Customer\Model\Data\Customer;
-use Magento\Framework\Event\Observer;
-/**
- * DefaultCMSSyncFieldMapping
- *
- * Default g2cms field mapping implementation. For now only attributes gender and date of birth (dob)
- *
- * To be effective one have to declare this observer on event 'gigya_pre_field_mapping'.
- */
-class DefaultCMSSyncFieldMapping implements ObserverInterface
-{
-    /**
-     * Method execute
-     *
-     * @param Observer $observer
-     */
-    public function execute(Observer $observer)
-    {
-        /** @var GigyaUser $gigyaUser */
-        $gigyaUser = $observer->getData('gigya_user');
+        <?php
+        /**
+         *
+         */ 
+
+        namespace Gigya\GigyaIM\Observer;
+
+        use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaUser;
+        use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaProfile;
+        use Magento\Framework\Event\ObserverInterface;  
+        use Magento\Customer\Model\Data\Customer;
+        use Magento\Framework\Event\Observer;
+        
+        /**
+         * DefaultCMSSyncFieldMapping
+         *
+         * Default g2cms field mapping implementation. For now only attributes gender and date of birth (dob)
+         *
+         * To be effective one have to declare this observer on event 'gigya_pre_field_mapping'.
+         */
+        class DefaultCMSSyncFieldMapping implements ObserverInterface
+         {
+             /**
+             * Method execute
+             *
+             * @param Observer $observer
+             */
+            public function execute(Observer $observer)
+            {
+                 /** @var GigyaUser $gigyaUser */
+                $gigyaUser = $observer->getData('gigya_user');
  
-        /** @var GigyaProfile $gigyaProfile */
-        $gigyaProfile = $gigyaUser->getProfile();
-        /** @var Customer $magentoCustomer */
-        $magentoCustomer = $observer->getData('customer');
+                /** @var GigyaProfile $gigyaProfile */
+                  $gigyaProfile = $gigyaUser->getProfile();
+                /** @var Customer $magentoCustomer */
+                $magentoCustomer = $observer->getData('customer');
  
-        // 'Translate' the gender code from Gigya to Magento value
-        switch ($gigyaProfile->getGender()) {
-            case 'm':
-                $magentoCustomer->setGender('1');
-                break;
+                // 'Translate' the gender code from Gigya to Magento value
+                switch ($gigyaProfile->getGender()) {
+                    case 'm':
+                        $magentoCustomer->setGender('1');
+                        break;
  
-            case 'f':
-                $magentoCustomer->setGender('2');
-                break;
+                    case 'f':
+                        $magentoCustomer->setGender('2');
+                        break;
  
-            default:
-                $magentoCustomer->setGender('3');
-        }
-        // 'Translate' the date of birth code from Gigya to Magento value
-        $birthDay = $gigyaProfile->getBirthDay();
-        $birthMonth = $gigyaProfile->getBirthMonth();
-        $birthYear = $gigyaProfile->getBirthYear();
-        if ($birthDay && $birthMonth && $birthYear) {
-            $magentoCustomer->setDob(
-                sprintf(
-                    '%s-%s-%s',
-                    $birthYear,
-                    str_pad($birthMonth, 2, '0', STR_PAD_LEFT),
-                    str_pad($birthDay, 2, '0', STR_PAD_LEFT)
-                )
-            );
-        }
-        // 'Translate' the subscribe boolean code from Gigya to Magento value
-        $customerData = $gigyaUser->getData('subscribe');
-        if (isset($customerData['subscribe'])) {
-            if ($customerData['subscribe'] === 'false') {
-                $gigyaUser->setData(array_merge($customerData, ['subscribe' => 0, 'data' => ['subscribe' => 0]]));
-            }
-            if ($customerData['subscribe'] === 'true') {
-                $gigyaUser->setData(array_merge($customerData, ['subscribe' => 1, 'data' => ['subscribe' => 1]]));
-            }
-        } 
+                    default:
+                        $magentoCustomer->setGender('3');
+                }
+        
+                // 'Translate' the date of birth code from Gigya to Magento value
+                $birthDay = $gigyaProfile->getBirthDay();
+                $birthMonth = $gigyaProfile->getBirthMonth();
+                $birthYear = $gigyaProfile->getBirthYear();
+                if ($birthDay && $birthMonth && $birthYear) {
+                    $magentoCustomer->setDob(
+                         sprintf(
+                            '%s-%s-%s',
+                            $birthYear,
+                            str_pad($birthMonth, 2, '0', STR_PAD_LEFT),
+                             str_pad($birthDay, 2, '0', STR_PAD_LEFT)
+                        )
+                    );
+                }
+        
+                // 'Translate' the subscribe boolean code from Gigya to Magento value
+                $customerData = $gigyaUser->getData('subscribe');
+                  if (isset($customerData['subscribe'])) {
+                      if ($customerData['subscribe'] === 'false') {
+                        $gigyaUser->setData(array_merge($customerData, ['subscribe' => 0, 'data' => ['subscribe' => 0]]));
+                    }
+                    if ($customerData['subscribe'] === 'true') {
+                        $gigyaUser->setData(array_merge($customerData, ['subscribe' => 1, 'data' => ['subscribe' => 1]]));
+                    }
+                } 
         // Test kids
         $gigyaData = $gigyaUser->getData();
         if (array_key_exists('kids', $gigyaData)) {
@@ -356,14 +361,15 @@ class DefaultCMSSyncFieldMapping implements ObserverInterface
                 $magentoCustomer->setData('gigya_first_kid', 'Hello!');
             }
         } 
-        // Test subscription
-        $subscription = $gigyaUser->getSubscriptionById('june11th_01');
-        if ($subscription) {
-            $food = array('hpouhf');
-            $magentoCustomer->setData('gigya_pets_nickname', json_encode($food));
-        }
-    }
-}</code>
+        
+                // Test subscription
+                $subscription = $gigyaUser->getSubscriptionById('june11th_01');
+                if ($subscription) {
+                    $food = array('hpouhf');
+                    $magentoCustomer->setData('gigya_pets_nickname', json_encode($food));
+                }
+            }
+        }</code>
 
 Default **Gigya Sync** Field Mapping
 
