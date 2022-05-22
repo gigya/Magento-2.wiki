@@ -218,22 +218,22 @@ Each field mapping definition is a single JSON object, and includes the followin
 
 **Example**: The following file maps the **profile.nickname** field from Gigya to the **prefix** field in Magento and the **data.middle_name** field from Gigya to the **middlename** field in Magento:
 
-`[ 
-  {
-    "cmsName": "prefix",
-    "cmsType": "text",
-    "gigyaName": "profile.nickname",
-    "gigyaType": "string",
-    "direction": "both"
-  },
-  {
-    "cmsName": "middlename",
-    "cmsType": "text",
-    "gigyaName": "data.middle_name",
-    "gigyaType": "string",
-    "direction": "both"
-  }
-]`
+        [ 
+          {
+            "cmsName": "prefix",
+            "cmsType": "text",
+            "gigyaName": "profile.nickname",
+            "gigyaType": "string",
+            "direction": "both"
+          },
+          {
+            "cmsName": "middlename",
+            "cmsType": "text",
+            "gigyaName": "data.middle_name",
+            "gigyaType": "string",
+            "direction": "both"
+          }
+        ]
 
 # Reference the JSON File
 
