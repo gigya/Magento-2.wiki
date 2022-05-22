@@ -277,19 +277,16 @@ The following is an example of how to add custom data transformation hooks.
 
 Default **CMS Sync** Field Mapping
      
-<code> <?php
+<code>?php
 /**
  *
  */
- 
 namespace Gigya\GigyaIM\Observer;
- 
 use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaUser;
 use Gigya\GigyaIM\Helper\CmsStarterKit\user\GigyaProfile;
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Customer\Model\Data\Customer;
 use Magento\Framework\Event\Observer;
- 
 /**
  * DefaultCMSSyncFieldMapping
  *
@@ -327,12 +324,10 @@ class DefaultCMSSyncFieldMapping implements ObserverInterface
             default:
                 $magentoCustomer->setGender('3');
         }
- 
         // 'Translate' the date of birth code from Gigya to Magento value
         $birthDay = $gigyaProfile->getBirthDay();
         $birthMonth = $gigyaProfile->getBirthMonth();
         $birthYear = $gigyaProfile->getBirthYear();
- 
         if ($birthDay && $birthMonth && $birthYear) {
             $magentoCustomer->setDob(
                 sprintf(
@@ -343,7 +338,6 @@ class DefaultCMSSyncFieldMapping implements ObserverInterface
                 )
             );
         }
- 
         // 'Translate' the subscribe boolean code from Gigya to Magento value
         $customerData = $gigyaUser->getData('subscribe');
         if (isset($customerData['subscribe'])) {
@@ -353,8 +347,7 @@ class DefaultCMSSyncFieldMapping implements ObserverInterface
             if ($customerData['subscribe'] === 'true') {
                 $gigyaUser->setData(array_merge($customerData, ['subscribe' => 1, 'data' => ['subscribe' => 1]]));
             }
-        }
- 
+        } 
         // Test kids
         $gigyaData = $gigyaUser->getData();
         if (array_key_exists('kids', $gigyaData)) {
@@ -362,8 +355,7 @@ class DefaultCMSSyncFieldMapping implements ObserverInterface
             if ($kidValue === 'Kid1') {
                 $magentoCustomer->setData('gigya_first_kid', 'Hello!');
             }
-        }
- 
+        } 
         // Test subscription
         $subscription = $gigyaUser->getSubscriptionById('june11th_01');
         if ($subscription) {
