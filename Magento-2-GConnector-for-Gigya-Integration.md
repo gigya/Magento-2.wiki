@@ -539,6 +539,7 @@ This module supports user deletion. To enable user deletion, you must first [con
 You can remove users in one of two ways:
 
 - Full delete
+
 - Tag deleted user
 
 Choosing **Full delete** is not recommended, as it runs completely automatically and deleted users can never be recovered. This means that if you accidentally delete a user that has an active invoice, there will be no way to recover the user's information.
