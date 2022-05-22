@@ -93,11 +93,10 @@ $# Configuring Screens in the Magento Admin Console
 
 Navigate to **Content -> Widgets -> Add Widget -> Continue -> Widget Options** to configure the Display Widgets.
 
-You can select either **Embed** or **Popup** as the Display Type.
+You can select either **Embed** or **Popup** as the Display Type:
 
-<img src="https://dev.gigyademo.com/images/github/Magento2/You%20can%20select%20either%20Embed%20or%20Popup.png">
-
-<img src="https://dev.gigyademo.com/images/github/Magento2/You%20can%20select%20either%20Embed%20or%20Popup]You%20can%20select%20either%20Embed%20or%20Popup%20-%20second%20image.png">
+> <img src="https://dev.gigyademo.com/images/github/Magento2/You%20can%20select%20either%20Embed%20or%20Popup.png">
+> <img src="https://dev.gigyademo.com/images/github/Magento2/You%20can%20select%20either%20Embed%20or%20Popup]You%20can%20select%20either%20Embed%20or%20Popup%20-%20second%20image.png">
 
 # Configure Screens Using Code
 
