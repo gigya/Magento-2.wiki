@@ -44,7 +44,7 @@ In the Magento admin console, go to **Stores > Configuration > Gigya Identity Ma
 
 Enter the following details:
 
-<img src="https://dev.gigyademo.com/images/github/Magento2/Enter%20the%20following%20details.png">
+> <img src="https://dev.gigyademo.com/images/github/Magento2/Enter%20the%20following%20details.png">
 
 Required | Field | Default | Description
 -- | -- | -- | --
