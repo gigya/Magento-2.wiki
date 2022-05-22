@@ -260,6 +260,7 @@ Fired upon synchronization from Gigya to Magento.
 Parameters:
 
 - **gigya_user** - the Gigya user object.
+
 - **customer** - an empty Magento user object.
 
 **Hook: pre_sync_to_gigya**
@@ -269,13 +270,14 @@ Fired upon synchronization from Magento to Gigya.
 Parameters:
 
 - **customer** - the Magento user object.
+
 - **gigya_user** - an empty Gigya user object.
 
 The following is an example of how to add custom data transformation hooks.
 
 Default **CMS Sync** Field Mapping
-
-`<?php
+     
+<code> <?php
 /**
  *
  */
@@ -369,7 +371,7 @@ class DefaultCMSSyncFieldMapping implements ObserverInterface
             $magentoCustomer->setData('gigya_pets_nickname', json_encode($food));
         }
     }
-}`
+}</code>
 
 Default **Gigya Sync** Field Mapping
 
