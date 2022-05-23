@@ -467,7 +467,6 @@ When the GConnector is configured, the Magento user session mirrors the Gigya us
 ## Session Expiration
 
 To configure the length of the users' session:
-
 1. Go to **Stores > Configuration > Gigya Identity Management** and select **Session Management**.
 2. In the Session Management configuration window, under **Mode**, choose between a fixed or extended mode.
     - Fixed: The duration of the session equals to the defined session duration. Once that time has passed, the user is logged out.
