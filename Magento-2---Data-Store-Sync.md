@@ -63,3 +63,41 @@ Required | Key | Description |
                 }
             }
         ]
+
+## Reference the JSON File
+
+Once your file is saved, reference it in the Data Store module.
+
+1. In Magento, navigate to **Stores > Configuration > Gigya Identity Management > Data Store**.
+
+2. Specify the full path and file name of the DS field mapping JSON file.
+
+3. Click **Save Config**.
+
+## Use Hook to Transform DS Data
+
+In some cases, you may want to map fields between Gigya and Magento that have different types, or that have different logic. For example, a field that is an integer in Magento, while the corresponding Gigya field is a string. In these cases, the module provides you with a hook for data transformation.
+
+**Hook: gigya_client_gigya_ds_data_alter**
+
+Fired on Magento to Gigya synchronization
+
+Parameters:
+
+- "gigya_user" : the Gigya user object
+
+- "customer" : an empty Magento Customer model
+
+# 3. Select Method
+
+In Magento, navigate to **Stores > Configuration > Gigya Identity Management > Data Store** to define the data extraction method, whether [Get](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4151948570b21014bbc5a10ce4041860.html?) or [Search](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/415206b370b21014bbc5a10ce4041860.html?).
+
+- When passing a single OID, use get.
+
+- When using multiple OIDs, use search.
+
+# 4. Enable the Module
+
+On the server, run the following command:
+
+        bin/magento module:enable Gigya_GigyaDS
