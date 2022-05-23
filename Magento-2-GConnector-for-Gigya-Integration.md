@@ -547,19 +547,19 @@ It is recommended to choose the **Tag deleted user** option. This will add a fla
 
 To enable user deletion:
 
-1. Go to the **User Deletion** tab of the **Gigya Identity Management** module.
+1. 1. Go to the **User Deletion** tab of the **Gigya Identity Management** module.
 
-2. Set the **Enabled** field to **Yes**.
+1. 2. Set the **Enabled** field to **Yes**.
 
-3. Set **Deletion Type** to **Tag deleted user**.
+1. 3. Set **Deletion Type** to **Tag deleted user**.
 
-4. Set the **Job Frequency** you prefer.
+1. 4. Set the **Job Frequency** you prefer.
 
-5. Enter an **Email on Success** email address; this is required and must be a valid email address.
+1. 5. Enter an **Email on Success** email address; this is required and must be a valid email address.
 
-6. Optionally, add an **Email on Failure** email address.
+1. 6. Optionally, add an **Email on Failure** email address.
 
-7. Finally, add the details to your [AWS bucket](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417d97b570b21014bbc5a10ce4041860.html?) where the CSV file from Gigya IDX is stored.
+1. 7. Finally, add the details to your [AWS bucket](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417d97b570b21014bbc5a10ce4041860.html?) where the CSV file from Gigya IDX is stored.
 
     You can also find a deletion log in magento/var/log.
 
