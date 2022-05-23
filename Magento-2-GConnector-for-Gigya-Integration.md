@@ -555,7 +555,7 @@ To enable user deletion:
 1. Optionally, add an **Email on Failure** email address.
 1. Finally, add the details to your [AWS bucket](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417d97b570b21014bbc5a10ce4041860.html?) where the CSV file from Gigya IDX is stored.
 
-You can also find a deletion log in magento/var/log.
+    You can also find a deletion log in magento/var/log.
 
 <img src="https://dev.gigyademo.com/images/github/Magento2/You%20can%20also%20find%20a%20deletion%20log.png">
 
