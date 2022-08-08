@@ -15,8 +15,8 @@ The connector includes the following features:
 ## Version and Compatibility
 The latest version of the extension is compatible with both **Magento Enterprise Edition and Magento CE**:
 
-- Magento versions 2.2.0 – 2.3.4
-- PHP versions 7.0 – 7.2.27
+- Version 5.x of the plugin - up to Magento 2.3.5 and any PHP version that the relevant Magento supports
+- Version 6.x of the plugin - Magneto 2.4.4 and PHP 7.4.x/8.1.x
 
 # Installation
 
