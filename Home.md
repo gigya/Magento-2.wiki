@@ -18,6 +18,11 @@ The latest version of the extension is compatible with both **Magento Enterprise
 - Version 5.x of the plugin - up to Magento 2.3.5 and any PHP version that the relevant Magento supports
 - Version 6.x of the plugin - Magneto 2.4.4 and PHP 7.4.x/8.1.x
 
+> :memo: **Note:**
+> 
+> For version support that is not covered in the above (for example, M2 2.4.0 with PHP 8.0.x), please open a FR to add support in 5.x.
+
+
 # Installation
 
 For installation instructions, see [Magento 2 - Gigya Extension Installation Guide ](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41640fd870b21014bbc5a10ce4041860.html?).
