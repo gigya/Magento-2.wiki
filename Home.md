@@ -56,7 +56,7 @@ bin/magento module:enable Gigya_GigyaIM
 ```
 
 8. Perform a Magento upgrade using the following command:
-````code
+```code
 php bin/magento setup:upgrade
 ```
 
