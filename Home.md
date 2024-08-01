@@ -8,7 +8,7 @@ The connector includes the following features:
 - Multi-site support (SSO)
 - Field mapping
 - [Data Store](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/415039d070b21014bbc5a10ce4041860.html?) sync
-- Back office (bi-directional) sync (configured via [field mapping](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416435cb70b21014bbc5a10ce4041860.html?))
+- Back office (bi-directional) sync (configured via [field mapping](#field-mapping))
 - UID-based sync
 - Session management
 
