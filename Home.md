@@ -54,10 +54,12 @@ composer require gigya/magento2-im:5.0.0
 ```code
 bin/magento module:enable Gigya_GigyaIM
 ```
+
 8. Perform a Magento upgrade using the following command:
 ````code
 php bin/magento setup:upgrade
 ```
+
 9. Don't forget to clear the Magento cache after this process as well as after carrying out any other change.
 > :memo: **Note:**
 > 
@@ -69,10 +71,12 @@ php bin/magento setup:upgrade
 ```code
 bin/magento module:enable Gigya_GigyaIM
 ```
+
 11. Perform a Magento upgrade using the following command:
 ```code
 php bin/magento setup:upgrade
 ```
+
 > :memo: **Note:**
 > 
 > Don't forget to clear the Magento cache after this process as well as after carrying out any other change.
@@ -94,6 +98,7 @@ For example:
 ```code
 date | md5sum
 ```
+
 Save the generated key inside Magento's "var" directory, e.g. "var/enc.key".
 
 #### Encrypt the Secret
