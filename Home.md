@@ -40,13 +40,79 @@ The latest version of the extension is compatible with both **Magento Enterprise
 ```code
 composer config repositories.gigya-im git https://github.com/gigya/Magento-2
 ```
+3. These modifications will write to Magento's root composer.json file.
+4. Add the Gigya module and its dependencies:
+```code
+composer require gigya/magento2-im
+```
+5. If a particular release is required, run a command according to the following format:
+```code
+composer require gigya/magento2-im:5.0.0
+```
+6. If you experience problems with this step, make sure your root composer.json file supports non-stable versions. For example, you may need to remove the line prefer-stable:true and set minimum-stability to beta.
+7. Still connected to the server using SSH, enable the module by running:
+```code
+bin/magento module:enable Gigya_GigyaIM
+```
+8. Perform a Magento upgrade using the following command:
+````code
+php bin/magento setup:upgrade
+```
+9. Don't forget to clear the Magento cache after this process as well as after carrying out any other change.
+> :memo: **Note:**
+> 
+> These modifications will write to Magento's root composer.json file.
+> 
+> If you experience problems with this step, make sure your root composer.json file supports non-stable versions. For example, you may need to remove the line prefer-stable:true and set minimum-stability to beta.
 
+10. Still connected to the server using SSH, enable the module by running:
+```code
+bin/magento module:enable Gigya_GigyaIM
+```
+11. Perform a Magento upgrade using the following command:
+```code
+php bin/magento setup:upgrade
+```
+> :memo: **Note:**
+> 
+> Don't forget to clear the Magento cache after this process as well as after carrying out any other change.
 
+### Step 2 - Create a Gigya Application Key and Application Secret
 
-/* For installation instructions, see [Magento 2 - Gigya Extension Installation Guide ](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41640fd870b21014bbc5a10ce4041860.html?).
-*/
+To keep your Gigya data secure, your Gigya Extension will connect to Gigya using a unique Application Key, used only by this extension.
 
+See [instructions for creating an Application Key](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/2da86a02352940de9e0946bc7f1b4e53/6d7bed554d8b4cf09a16faadd5519d1b.html).
 
+Along with the Application Key, you will be assigned an Application Secret as a password.
+
+### Step 3 - Encrypt Your Application Secret
+
+#### Generate a Key
+
+Generate any random 32-character hexadecimal key. Any method to do so can be used.
+For example:
+```code
+date | md5sum
+```
+Save the generated key inside Magento's "var" directory, e.g. "var/enc.key".
+
+#### Encrypt the Secret
+
+Use the generated key to encrypt your application secret. In Magento's root directory, run the following commands:
+```code
+php vendor/gigya/magento2-im/Helper/CmsStarterKit/cli/encryption.php -e "(your_user_secret_key)" `cat var/enc.key`
+```
+Save the resulting string in the database by running the following SQL query:
+```code
+insert into gigya_settings values(1, 'previously_generated_string', 1);
+```
+
+### Disabling the Gigya Extension
+
+To disable the Gigya extension, run the following command:
+```code
+php bin/magento module:disable Gigya_GigyaIM --clear-static-content
+```
 
 # Configuration
 
