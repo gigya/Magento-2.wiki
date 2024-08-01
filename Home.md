@@ -129,7 +129,7 @@ The Gigya Extension for Magento 2.0 offers complete support of [Customer Identit
 
 > :memo: **Note:**
 > 
-> Before you can use RaaS in Magento 2.1, you have to configure your Gigya account. See [Setting Up RaaS in Your Gigya Account ](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416422df70b21014bbc5a10ce4041860.html?)for instructions.
+> Before you can use RaaS in Magento 2.1, you have to configure your Gigya account. See [Setting Up RaaS in Your Gigya Account ](https://github.com/gigya/Magento-2/wiki/Magento-2---Setting-Up-RaaS-in-Your-Gigya-Account)for instructions.
 
 The Gigya Extension replaces the **sign-in, registration, and customer account info pages** in Magento's default theme (**<Magento root>/customer/view/frontend/layout/** folder) by providing **layout XML files** that override the default layout files.
 
@@ -181,7 +181,7 @@ $# Configuring Screens in the Magento Admin Console
     b. If you are using a different screen-set for mobile screens, specify that under **Mobile Screen-set ID**.
 3. Repeat for the screens you wish to use in the **Profile Update** screen-set.
 4. Repeat for any custom screen-sets you are using, e.g., Default-LiteRegistration.
-    a. Select the **Sync Data** option if you want any data entered by the user synced to Magento when the form successfully completes. Synchronization is done in accordance with the configured [field mapping schema](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416435cb70b21014bbc5a10ce4041860.html?).
+    a. Select the **Sync Data** option if you want any data entered by the user synced to Magento when the form successfully completes. Synchronization is done in accordance with the configured [field mapping schema](https://github.com/gigya/Magento-2/wiki/Magento-2---Data-Store-Sync#2-map-fields).
 5. Click **Save Config**.
 
 > <img src="https://dev.gigyademo.com/images/github/Magento2/Click%20Save%20Config..png">
@@ -284,7 +284,7 @@ To configure screen-set parameters:
 
 ## Using Gigya Screens for Guest Checkout
 
-If [guest checkout is disabled in the Magento admin](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fdocs.magento.com%2Fm2%2Fee%2Fuser_guide%2Fsales%2Fcheckout-guest.html), when a user clicks **Proceed to Checkout**, Gigya's login/registration screen will pop up.
+If guest checkout is disabled in the Magento admin, when a user clicks **Proceed to Checkout**, Gigya's login/registration screen will pop up.
 
 ## Field Mapping
 
