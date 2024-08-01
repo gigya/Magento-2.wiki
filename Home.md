@@ -23,9 +23,30 @@ The latest version of the extension is compatible with both **Magento Enterprise
 > For version support that is not covered in the above (for example, M2 2.4.0 with PHP 8.0.x), please open a FR to add support in 5.x.
 
 
-# Installation
+# Installation - Gigya Extension Installation Guide
 
-For installation instructions, see [Magento 2 - Gigya Extension Installation Guide ](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41640fd870b21014bbc5a10ce4041860.html?).
+## Installing the Gigya Extension for the First Time
+
+> :memo: **Note:**
+> 
+> You need a Magento username and password to successfully complete this installation. If you do not yet have a Magento account, you can create one according to Magento documentation.
+> 
+> After running setup:upgrade, you may be prompted to run compilation mode. Compilation in Magento is not necessary when testing and configuring the site.
+
+### Step 1 - Get the Extension
+
+1. Log in via SSH and navigate to the Magento installation root.
+2. Add the necessary Gigya repositories by typing the following commands
+```code
+composer config repositories.gigya-im git https://github.com/gigya/Magento-2
+```
+
+
+
+/* For installation instructions, see [Magento 2 - Gigya Extension Installation Guide ](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41640fd870b21014bbc5a10ce4041860.html?).
+*/
+
+
 
 # Configuration
 
