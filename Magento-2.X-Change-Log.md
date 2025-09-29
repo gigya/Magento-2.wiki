@@ -6,13 +6,13 @@ This page outlines the changes in the releases of the Gigya Magento 2.X GConnect
 > Upgrading from any version prior to Version 5.0.9 (released June 11th, 2018) or later, after downloading and installing the GConnector, you will need to re-encrypt the secret key.  
 
 # Latest Version
-- For the latest version, with release notes and downloadable assets, see the [Releases](https://github.com/gigya/Magento-2/releases) page. 
+- For the latest open-source version, with release notes and downloadable assets, see the [Releases](https://github.com/gigya/Magento-2/releases) page. 
 
 # Previous Versions
-- For the list of previous versions, with release notes and downloadable assets, see the [Releases](https://github.com/gigya/Magento-2/releases) page. 
+- For the list of previous open-source versions, with release notes and downloadable assets, see the [Releases](https://github.com/gigya/Magento-2/releases) page. 
 
 # Historic Versions
-The below are historic versions, for which no downloadable assets currently exist. 
+The below are historic versions (non-open-source), for which no downloadable assets currently exist. 
 
 
 ## October 10, 2017
